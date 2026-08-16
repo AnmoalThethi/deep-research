@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Operational Framework: Deep Research Methodology</title>
+    <!-- FontAwesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modern CSS Variables & Reset */
+        :root {
+            --primary-navy: #0f172a;
+            --secondary-navy: #1e293b;
+            --accent-blue: #2563eb;
+            --accent-hover: #1d4ed8;
+            --light-blue: #eff6ff;
+            --text-dark: #334155;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+            --success: #16a34a;
+            --error: #dc2626;
+            --warning: #d97706;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Mandatory Brand Header */
+        .brand-header {
+            background-color: var(--primary-navy);
+            color: var(--white);
+            padding: 12px 24px;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-bottom: 3px solid var(--accent-blue);
+        }
+
+        .brand-header a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 6px;
+            transition: var(--transition);
+        }
+
+        .brand-header a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-navy) 100%);
+            color: var(--white);
+            padding: 48px 24px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Breadcrumb Trail Navigation */
+        .breadcrumb-container {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .breadcrumb-nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow-x: auto;
+            white-space: nowrap;
+            font-size: 0.85rem;
+        }
+
+        .breadcrumb-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .breadcrumb-nav a:hover, .breadcrumb-nav a.active {
+            color: var(--accent-blue);
+        }
+
+        .breadcrumb-nav .separator {
+            color: #cbd5e1;
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 24px;
+        }
+
+        .section-card {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--light-blue);
+            padding-bottom: 12px;
+        }
+
+        .section-header i {
+            font-size: 1.6rem;
+            color: var(--accent-blue);
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            color: var(--primary-navy);
+        }
+
+        /* Micro-copy labels */
+        .micro-copy {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-blue);
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Key Metrics & Highlights Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .info-box {
+            background-color: var(--bg-light);
+            border-left: 4px solid var(--accent-blue);
+            padding: 16px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .info-box h4 {
+            color: var(--primary-navy);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Accordion Component */
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            overflow: hidden;
+            background-color: var(--white);
+        }
+
+        .accordion-header {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-navy);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background-color: var(--light-blue);
+        }
+
+        .accordion-header i.chevron {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-header i.chevron {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            padding: 0 20px;
+            background-color: var(--white);
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: 16px 20px 20px 20px;
+        }
+
+        .accordion-body {
+            padding: 4px 0;
+        }
+
+        /* Flipcard Component */
+        .flip-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 16px;
+            perspective: 1000px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 240px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .flip-card:hover .flip-card-inner, .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .flip-card-front {
+            background-color: var(--white);
+            color: var(--primary-navy);
+        }
+
+        .flip-card-front i {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+        }
+
+        .flip-card-front h3 {
+            font-size: 1.15rem;
+        }
+
+        .flip-card-back {
+            background-color: var(--secondary-navy);
+            color: var(--white);
+            transform: rotateY(180deg);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .flip-card-back h4 {
+            color: #60a5fa;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        /* Carousel Component */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            background-color: var(--white);
+            margin-top: 16px;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            padding: 28px;
+            box-sizing: border-box;
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background-color: var(--bg-light);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            background-color: var(--accent-blue);
+            color: var(--white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn:disabled {
+            background-color: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--light-blue);
+        }
+
+        /* Pro Tip Badge */
+        .pro-badge {
+            display: inline-block;
+            background-color: #fef3c7;
+            color: #92400e;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        /* Return to Top Button */
+        .back-to-top {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        .back-to-top a {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .back-to-top a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Table Styling */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--bg-light);
+            color: var(--primary-navy);
+            font-weight: 600;
+        }
+
+        /* Quiz Specific Styling */
+        .quiz-card {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+
+        .quiz-question {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-navy);
+            margin-bottom: 16px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-option {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--accent-blue);
+            background-color: var(--light-blue);
+        }
+
+        .quiz-option input[type="radio"] {
+            accent-color: var(--accent-blue);
+            width: 18px;
+            height: 18px;
+        }
+
+        .hint-box {
+            display: none;
+            background-color: #fffbeb;
+            border-left: 4px solid var(--warning);
+            padding: 12px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-size: 0.9rem;
+            color: #78350f;
+            margin-bottom: 16px;
+        }
+
+        .feedback-box {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+        }
+
+        .feedback-box.correct {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #14532d;
+        }
+
+        .feedback-box.incorrect {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #7f1d1d;
+        }
+
+        .feedback-item {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(0,0,0,0.1);
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+            .section-card {
+                padding: 20px;
+            }
+            .flip-card {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mandatory Brand Header -->
+    <header class="brand-header">
+        Created by: Anmoal Thethi | 
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn Profile
+        </a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Corporate Operational Framework</h1>
+        <p>Deep Research Methodology for Multi-Platform AI Systems</p>
+    </section>
+
+    <!-- Sticky Breadcrumb Trail Navigation -->
+    <div class="breadcrumb-container">
+        <nav class="breadcrumb-nav">
+            <a href="#section1"><i class="fa-solid fa-compass"></i> Strategic Context</a>
+            <span class="separator"><i class="fa-solid fa-chevron-right"></i></span>
+            <a href="#section2"><i class="fa-solid fa-sliders"></i> Tool Calibration</a>
+            <span class="separator"><i class="fa-solid fa-chevron-right"></i></span>
+            <a href="#section3"><i class="fa-solid fa-brain"></i> Thinking Phase</a>
+            <span class="separator"><i class="fa-solid fa-chevron-right"></i></span>
+            <a href="#section4"><i class="fa-solid fa-arrows-rotate"></i> Iterative Execution</a>
+            <span class="separator"><i class="fa-solid fa-chevron-right"></i></span>
+            <a href="#section5"><i class="fa-solid fa-shield-halved"></i> Critical Verification</a>
+            <span class="separator"><i class="fa-solid fa-chevron-right"></i></span>
+            <a href="#section6"><i class="fa-solid fa-network-wired"></i> Downstream Value</a>
+            <span class="separator"><i class="fa-solid fa-chevron-right"></i></span>
+            <a href="#quiz"><i class="fa-solid fa-circle-question"></i> Self-Assessment</a>
+        </nav>
+    </div>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- SECTION 1 -->
+        <section id="section1" class="section-card">
+            <div class="section-header">
+                <i class="fa-solid fa-lightbulb"></i>
+                <h2>1. Strategic Context: The Shift to AI-Enabled Deep Research</h2>
+            </div>
+            
+            <p>The professional landscape is undergoing a fundamental shift from traditional search-engine queries to AI-driven deep research. As established by the Head of Machine Learning at WiseDocs, this capability represents a modern <strong>"superpower,"</strong> allowing the workforce to navigate complex machine learning topics and rapid business developments with unprecedented speed.</p>
+            
+            <br>
+            <p>Rather than simply returning a list of links, deep research transforms AI into a <strong>research architect</strong>, providing a sophisticated, iterative starting point for analysis.</p>
+
+            <div class="micro-copy" style="margin-top: 24px;">
+                <i class="fa-solid fa-hand-pointer"></i> Key Operational Gains (According to Skills England Standard)
+            </div>
+
+            <div class="grid-2">
+                <div class="info-box">
+                    <h4><i class="fa-solid fa-trash-can" style="color: var(--accent-blue);"></i> Eliminating Manual Tasks</h4>
+                    <p>Substantially reduces time-consuming manual data gathering across disjointed web repositories.</p>
+                </div>
+                <div class="info-box">
+                    <h4><i class="fa-solid fa-database" style="color: var(--accent-blue);"></i> Addressing Duplicated Data</h4>
+                    <p>Streamlines the flow of information across internal and external operational systems.</p>
+                </div>
+                <div class="info-box">
+                    <h4><i class="fa-solid fa-plug" style="color: var(--accent-blue);"></i> Integrating Tools</h4>
+                    <p>Consolidates disparate data from unintegrated tools into a single, cohesive narrative.</p>
+                </div>
+                <div class="info-box">
+                    <h4><i class="fa-solid fa-chart-line" style="color: var(--accent-blue);"></i> Workflow Resolution</h4>
+                    <p>Transitions raw, fragmented data into actionable, tangible operational business value.</p>
+                </div>
+            </div>
+
+            <div class="back-to-top">
+                <a href="#section1"><i class="fa-solid fa-arrow-up"></i> Return to Section Top</a>
+            </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="section2" class="section-card">
+            <div class="section-header">
+                <i class="fa-solid fa-sliders"></i>
+                <h2>2. Tool Calibration: Navigating Gemini, Claude & ChatGPT</h2>
+            </div>
+
+            <p>A robust corporate intelligence strategy requires a multi-platform approach. No single AI model is exhaustive; different platforms offer varied interfaces, source-handling capabilities, and architectural strengths.</p>
+
+            <div class="micro-copy" style="margin-top: 20px;">
+                <i class="fa-solid fa-layer-group"></i> Multi-Platform Feature Breakdown
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Platform</th>
+                            <th>Activation Path</th>
+                            <th>Key Differentiator</th>
+                            <th>Source Volume & Focus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Gemini</strong></td>
+                            <td>"Tools" box &rarr; Select "Deep Research"</td>
+                            <td>Ability to "vibe code" interactive applications directly from research outputs.</td>
+                            <td>Dozens of cited links (e.g., researching 32+ websites) with Google Search integration.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Claude</strong></td>
+                            <td>Search and Tools &rarr; Select "Research"</td>
+                            <td>Multi-agent architecture using Sonnet as a baseline model for specialized area focus.</td>
+                            <td>Exceptional volume (480+ sources) including arXiv, Medium, GitHub, and Wikipedia.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ChatGPT</strong></td>
+                            <td>Click "Plus Button" &rarr; Select "Deep Research"</td>
+                            <td>Iterative search process optimized for abstract problems (e.g., localized renting/buying comparisons).</td>
+                            <td>High granularity (e.g., 22 sources / 32 searches) including neighborhood-level data.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 20px; padding: 16px; background-color: #fef3c7; border-radius: var(--radius-md); border-left: 4px solid var(--warning);">
+                <span class="pro-badge"><i class="fa-solid fa-key"></i> Pro-Version Requirement</span>
+                <p style="font-size: 0.9rem; color: #78350f; margin: 0;">Professional-grade deep research features—including expanded source browsing and multi-agent execution—are generally reserved for paid or professional tiers. Ensure your corporate account is properly licensed to access these specific tools.</p>
+            </div>
+
+            <div class="back-to-top">
+                <a href="#section2"><i class="fa-solid fa-arrow-up"></i> Return to Section Top</a>
+            </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="section3" class="section-card">
+            <div class="section-header">
+                <i class="fa-solid fa-brain"></i>
+                <h2>3. Methodology of the "Thinking" Phase</h2>
+            </div>
+
+            <p>For professional-grade verification, the internal "thinking" process of the AI is as critical as the final report. Transparency in how the model navigates information allows the researcher to audit the logic before accepting the conclusion.</p>
+
+            <div class="micro-copy" style="margin-top: 20px;">
+                <i class="fa-solid fa-arrow-pointer"></i> Click each card below to flip and reveal execution details
+            </div>
+
+            <div class="flip-card-grid">
+                <!-- Card 1 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                            <h3>1. Review the Plan</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Reviewing Plan</h4>
+                            <p>Assess the proposed high-level research path generated by the AI upon initial prompt receipt to ensure it aligns precisely with the core business objective.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <h3>2. Edit for Focus</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Editing Focus</h4>
+                            <p>Modify the generated plan to emphasize specific sub-topics or incorporate strong organizational opinions, boundaries, and corporate preferences.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                            <h3>3. Direct Model</h3>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Directing Search</h4>
+                            <p>Guide the model's exploratory boundaries while allowing the AI freedom to uncover niche technical, market, or academic insights.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="micro-copy" style="margin-top: 28px;">
+                <i class="fa-solid fa-eye"></i> Analytical Transparency & Auditability
+            </div>
+
+            <div class="info-box" style="margin-top: 8px;">
+                <p>Features like <strong>"Show Thinking"</strong> and <strong>"Sources Browsed"</strong> provide a recorded audit trail. Researchers can monitor the AI as it moves from <em>Search Mode</em> &rarr; <em>Analyzing Results Mode</em> &rarr; <em>Compiling the Report</em>. This auditability is vital for maintaining compliance with corporate governance standards.</p>
+            </div>
+
+            <div class="back-to-top">
+                <a href="#section3"><i class="fa-solid fa-arrow-up"></i> Return to Section Top</a>
+            </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="section4" class="section-card">
+            <div class="section-header">
+                <i class="fa-solid fa-arrows-rotate"></i>
+                <h2>4. Iterative Execution: Optimizing for Depth</h2>
+            </div>
+
+            <p>A baseline report is rarely sufficient for high-stakes business intelligence. Transforming raw data into a high-value resource requires a <strong>"Human-in-the-Loop"</strong> approach, where the researcher iterates on output using precise commands.</p>
+
+            <div class="micro-copy" style="margin-top: 20px;">
+                <i class="fa-solid fa-bars-staggered"></i> Click to expand specific prompt command libraries
+            </div>
+
+            <!-- Accordion 1 -->
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><i class="fa-solid fa-magnifying-glass-plus" style="color: var(--accent-blue); margin-right: 8px;"></i> Granularity Command Library</span>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p style="font-weight: 600; margin-bottom: 8px;">Use these commands to extract specific, highly detailed evidence:</p>
+                        <ul style="padding-left: 20px; font-size: 0.95rem; color: var(--text-dark);">
+                            <li style="margin-bottom: 6px;"><code>"Can you include specific illustrative examples for each era of design mentioned?"</code></li>
+                            <li><code>"Identify specific papers or references from the sources regarding [Technical Topic]."</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accordion 2 -->
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><i class="fa-solid fa-scale-unbalanced" style="color: var(--accent-blue); margin-right: 8px;"></i> Bias & Perspective Command Library</span>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p style="font-weight: 600; margin-bottom: 8px;">Use these commands to uncover hidden nuances and conflicting data:</p>
+                        <ul style="padding-left: 20px; font-size: 0.95rem; color: var(--text-dark);">
+                            <li style="margin-bottom: 6px;"><code>"Review the sources and identify any contradicting information or differing opinions."</code></li>
+                            <li><code>"What are the contrasting items regarding [Topic] found in the research?"</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accordion 3 -->
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <span><i class="fa-solid fa-sitemap" style="color: var(--accent-blue); margin-right: 8px;"></i> The "So What?" Layer (Research Architect)</span>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>In practical applications—such as analyzing UI trends or localized real estate—the difference between a standard search and deep research is the volume of evidence. While traditional search yields 3–5 links, deep research reviews dozens of specific citations. The output should be treated as a <em>"table of contents to continue our research,"</em> shifting the AI’s role from a simple answer engine to a foundational research architect.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="back-to-top">
+                <a href="#section4"><i class="fa-solid fa-arrow-up"></i> Return to Section Top</a>
+            </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="section5" class="section-card">
+            <div class="section-header">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h2>5. Critical Lens: Verification & Risk Mitigation</h2>
+            </div>
+
+            <p>Despite their sophistication, AI models remain subject to limitations. Standard interface disclaimers remind users that AI can make mistakes. Professional researchers must apply a critical lens to uphold digital ethics and security standards.</p>
+
+            <div class="micro-copy" style="margin-top: 20px;">
+                <i class="fa-solid fa-sliders"></i> Slide through the 4-Step Verification Protocol
+            </div>
+
+            <!-- Verification Carousel -->
+            <div class="carousel-container">
+                <div class="carousel-track" id="verify-carousel-track">
+                    <div class="carousel-slide">
+                        <div class="info-box">
+                            <h4><i class="fa-solid fa-list-check" style="color: var(--accent-blue);"></i> Step 1: Source Audit</h4>
+                            <p>Rigorously review the generated "Sources" list to ensure all referenced websites are accurate, relevant, domain-appropriate, and credible.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="info-box">
+                            <h4><i class="fa-solid fa-comments-question" style="color: var(--accent-blue);"></i> Step 2: Dissenting Views Analysis</h4>
+                            <p>Explicitly prompt the model for contradicting information or differing opinions within the found sources to actively avoid confirmation bias.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="info-box">
+                            <h4><i class="fa-solid fa-triangle-exclamation" style="color: var(--accent-blue);"></i> Step 3: Structured Risk Assessment</h4>
+                            <p>Conduct reviews to identify potential "model drift" or "emerging bias" in the analytical logic prior to operational implementation.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="info-box">
+                            <h4><i class="fa-solid fa-lock" style="color: var(--accent-blue);"></i> Step 4: Ethical & Governance Alignment</h4>
+                            <p>Ensure the output meets internal standards for digital ethics, data privacy, cyber security, and Skills England auditability standards.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="btn btn-outline" id="verify-prev-btn" onclick="moveCarousel(-1)"><i class="fa-solid fa-chevron-left"></i> Previous</button>
+                    <span id="verify-counter" style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Step 1 of 4</span>
+                    <button class="btn" id="verify-next-btn" onclick="moveCarousel(1)">Next <i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="back-to-top">
+                <a href="#section5"><i class="fa-solid fa-arrow-up"></i> Return to Section Top</a>
+            </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="section6" class="section-card">
+            <div class="section-header">
+                <i class="fa-solid fa-network-wired"></i>
+                <h2>6. Downstream Integration: Operationalizing Intelligence</h2>
+            </div>
+
+            <p>The final phase of the framework is <strong>Knowledge Translation</strong>—converting raw intelligence into formats that drive stakeholder action and operational efficiency.</p>
+
+            <div class="micro-copy" style="margin-top: 20px;">
+                <i class="fa-solid fa-arrows-split-up-and-left"></i> Export & Application Pathways
+            </div>
+
+            <div class="grid-3">
+                <div class="info-box">
+                    <h4><i class="fa-solid fa-file-code"></i> Markdown Formatting</h4>
+                    <p>Research generated with structured headers and embedded links for immediate professional use.</p>
+                </div>
+                <div class="info-box">
+                    <h4><i class="fa-solid fa-file-export"></i> Export to Docs</h4>
+                    <p>Seamlessly moving research into collaborative word processors for stakeholder review.</p>
+                </div>
+                <div class="info-box">
+                    <h4><i class="fa-solid fa-code"></i> Vibe Coding</h4>
+                    <p>Utilizing Gemini's "Create" button to instantly build custom interactive tools (e.g., flashcard apps).</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 24px; padding: 20px; background-color: var(--primary-navy); color: var(--white); border-radius: var(--radius-lg);">
+                <h4 style="color: #60a5fa; margin-bottom: 8px;"><i class="fa-solid fa-user-shield"></i> Professional Accountability Statement</h4>
+                <p style="font-size: 0.9rem; line-height: 1.5;">In accordance with Skills England standard (Duty 14 and Duty 15), researchers have a professional obligation to keep colleagues, stakeholders, and line managers informed of progress, risks, and potential organizational impacts. All AI explorations must be conducted safely and ethically, upholding confidentiality while ensuring that automated solutions are monitored for performance and security vulnerabilities.</p>
+            </div>
+
+            <div class="back-to-top">
+                <a href="#section6"><i class="fa-solid fa-arrow-up"></i> Return to Section Top</a>
+            </div>
+        </section>
+
+        <!-- SECTION 7: SELF-ASSESSMENT QUIZ -->
+        <section id="quiz" class="section-card" style="border-top: 4px solid var(--accent-blue);">
+            <div class="section-header">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h2>7. End-of-Page Self-Assessment Quiz</h2>
+            </div>
+
+            <div class="micro-copy">
+                <i class="fa-solid fa-sliders"></i> Complete the 5-Question Knowledge Assessment
+            </div>
+
+            <!-- Quiz Carousel Container -->
+            <div class="quiz-card">
+                <div id="quiz-slides-container">
+                    <!-- Questions injected by JavaScript -->
+                </div>
+
+                <div class="hint-box" id="hint-box"></div>
+                <div class="feedback-box" id="feedback-box"></div>
+
+                <div class="carousel-controls" style="margin-top: 20px; background: none; padding: 0; border: none;">
+                    <div>
+                        <button class="btn btn-outline" id="quiz-hint-btn" onclick="toggleHint()"><i class="fa-solid fa-lightbulb"></i> Show Hint</button>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-outline" id="quiz-prev-btn" onclick="changeQuizQuestion(-1)"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                        <button class="btn" id="quiz-submit-btn" onclick="submitQuizAnswer()">Submit Answer</button>
+                        <button class="btn" id="quiz-next-btn" onclick="changeQuizQuestion(1)">Next <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="back-to-top">
+                <a href="#quiz"><i class="fa-solid fa-arrow-up"></i> Return to Section Top</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Vanilla JavaScript for Interactivity -->
+    <script>
+        /* --- Accordion Toggle --- */
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const isOpen = item.classList.contains('active');
+            
+            // Close all items
+            document.querySelectorAll('.accordion-item').forEach(el => {
+                el.classList.remove('active');
+                const content = el.querySelector('.accordion-content');
+                if (content) content.style.maxHeight = null;
+            });
+
+            // Open clicked item if it was not already open
+            if (!isOpen) {
+                item.classList.add('active');
+                const content = item.querySelector('.accordion-content');
+                // Calculate full height with generous safety margin so no text is cut off
+                content.style.maxHeight = (content.scrollHeight + 60) + "px";
+            }
+        }
+
+        /* --- Verification Carousel --- */
+        let currentVerifySlide = 0;
+        const totalVerifySlides = 4;
+
+        function moveCarousel(direction) {
+            currentVerifySlide += direction;
+            if (currentVerifySlide < 0) currentVerifySlide = 0;
+            if (currentVerifySlide >= totalVerifySlides) currentVerifySlide = totalVerifySlides - 1;
+
+            const track = document.getElementById('verify-carousel-track');
+            track.style.transform = `translateX(-${currentVerifySlide * 100}%)`;
+
+            document.getElementById('verify-counter').innerText = `Step ${currentVerifySlide + 1} of ${totalVerifySlides}`;
+            document.getElementById('verify-prev-btn').disabled = currentVerifySlide === 0;
+            document.getElementById('verify-next-btn').disabled = currentVerifySlide === totalVerifySlides - 1;
+        }
+
+        // Initialize Carousel controls state
+        moveCarousel(0);
+
+        /* --- Quiz Data & Logic --- */
+        const quizData = [
+            {
+                question: "1. What fundamentally distinguishes AI-driven deep research from traditional search engine queries according to the framework?",
+                options: [
+                    "It automatically executes vibe-coded code without user supervision.",
+                    "It acts as a research architect, synthesizing multi-source data into an iterative, actionable foundation.",
+                    "It eliminates the need for human verification by guaranteeing 100% hallucination-free outputs.",
+                    "It replaces all multi-platform models with a single unified search index."
+                ],
+                correct: 1,
+                hint: "Think about the role shift from returning simple links to providing a structured starting point for analysis.",
+                rationales: [
+                    "Incorrect: Vibe coding is a downstream application creation feature, not the primary strategic shift of deep research.",
+                    "Correct: The framework highlights that deep research transforms AI into a research architect providing an iterative foundation rather than just a list of search links.",
+                    "Incorrect: Disclaimers explicitly note AI can make mistakes, making critical human verification essential.",
+                    "Incorrect: The methodology strongly advocates for a multi-platform strategy because no single tool is exhaustive."
+                ]
+            },
+            {
+                question: "2. Which platform capability uniquely leverages a multi-agent architecture using Sonnet to achieve extensive source volume (480+ sources)?",
+                options: [
+                    "Gemini Deep Research",
+                    "Claude Research",
+                    "ChatGPT Deep Research",
+                    "WiseDocs ML Portal"
+                ],
+                correct: 1,
+                hint: "This tool searches academic and code sources like arXiv, Medium, GitHub, and Wikipedia.",
+                rationales: [
+                    "Incorrect: Gemini focuses heavily on Google Search integration, 32+ web links, and interactive app creation.",
+                    "Correct: Claude uses a multi-agent architecture powered by Sonnet to scour 480+ specialized sources.",
+                    "Incorrect: ChatGPT specializes in iterative searches for abstract problems like localized housing comparisons.",
+                    "Incorrect: WiseDocs is mentioned as the source of executive ML context, not as a multi-agent AI tool."
+                ]
+            },
+            {
+                question: "3. How does reviewing features like 'Show Thinking' and 'Sources Browsed' support corporate governance standards?",
+                options: [
+                    "They automatically correct model drift before the report is generated.",
+                    "They establish a recorded audit trail of the AI's analytical reasoning from search to compilation.",
+                    "They convert raw Markdown outputs directly into interactive mobile applications.",
+                    "They bypass the need for professional licensing on enterprise AI accounts."
+                ],
+                correct: 1,
+                hint: "Consider how transparency allows a researcher to verify logic and maintain auditability.",
+                rationales: [
+                    "Incorrect: These features provide analytical visibility, not automated background corrections.",
+                    "Correct: Showing the thinking process creates a transparent audit trail required by corporate compliance and governance.",
+                    "Incorrect: Converting research outputs into interactive applications is referred to as 'vibe coding'.",
+                    "Incorrect: Professional-grade research tools still require proper paid corporate licensing."
+                ]
+            },
+            {
+                question: "4. Under the Skills England AI Practitioner standard (Duties 14 and 15), what is a key professional obligation of researchers?",
+                options: [
+                    "Restrict deep research tasks exclusively to free, unmonitored public tiers.",
+                    "Accept all AI-generated research outputs as final without seeking contradicting perspectives.",
+                    "Maintain active human-in-the-loop monitoring to assess risks, security vulnerabilities, and organizational impacts.",
+                    "Rely solely on single-agent models to minimize systemic data complexity."
+                ],
+                correct: 2,
+                hint: "Focus on accountability, safety, risk communication, and post-deployment monitoring.",
+                rationales: [
+                    "Incorrect: Professional deep research requires licensed paid tiers and active security monitoring.",
+                    "Incorrect: Accepting outputs uncritically reflects 'automation bias', which practitioners are explicitly required to mitigate.",
+                    "Correct: Duties 14 & 15 mandate keeping stakeholders informed of risks and continuously monitoring automated solutions for safety and performance.",
+                    "Incorrect: Multi-agent and multi-platform approaches are encouraged for depth and thoroughness."
+                ]
+            },
+            {
+                question: "5. In downstream integration, what role does 'vibe coding' play in knowledge translation?",
+                options: [
+                    "It replaces the initial thinking phase by auto-generating research questions.",
+                    "It converts static research intelligence into custom, interactive tools like gamified learning apps.",
+                    "It encrypts raw source data to comply with international cyber security standards.",
+                    "It performs multi-agent web scraping across GitHub and arXiv repositories."
+                ],
+                correct: 1,
+                hint: "Think of Gemini's 'Create' button converting cat domestication research into a flashcard app.",
+                rationales: [
+                    "Incorrect: Vibe coding occurs downstream during translation, well after research planning.",
+                    "Correct: Vibe coding translates research insights into functional, custom software applications like interactive flashcards.",
+                    "Incorrect: Vibe coding refers to code creation from prompts, not data encryption protocols.",
+                    "Incorrect: Scraping technical sources like arXiv and GitHub is part of Claude's multi-agent research search."
+                ]
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        const userAnswers = new Array(quizData.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-slides-container');
+            const q = quizData[currentQuizIndex];
+
+            let html = `
+                <div class="quiz-question">${q.question}</div>
+                <div class="quiz-options">
+            `;
+
+            q.options.forEach((opt, idx) => {
+                const checked = userAnswers[currentQuizIndex] === idx ? 'checked' : '';
+                html += `
+                    <label class="quiz-option">
+                        <input type="radio" name="quiz-opt" value="${idx}" ${checked} onchange="selectOption(${idx})">
+                        <span>${opt}</span>
+                    </label>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+
+            // Update Nav Buttons
+            document.getElementById('quiz-prev-btn').disabled = currentQuizIndex === 0;
+            document.getElementById('quiz-next-btn').disabled = currentQuizIndex === quizData.length - 1;
+
+            // Reset Boxes
+            document.getElementById('hint-box').style.display = 'none';
+            document.getElementById('feedback-box').style.display = 'none';
+
+            // Show feedback if previously submitted for this question
+            if (userAnswers[currentQuizIndex] !== null && userAnswers[currentQuizIndex].submitted) {
+                showFeedbackForCurrentQuestion();
+            }
+        }
+
+        function selectOption(idx) {
+            userAnswers[currentQuizIndex] = {
+                selected: idx,
+                submitted: false
+            };
+        }
+
+        function toggleHint() {
+            const hintBox = document.getElementById('hint-box');
+            if (hintBox.style.display === 'block') {
+                hintBox.style.display = 'none';
+            } else {
+                hintBox.innerText = "💡 Hint: " + quizData[currentQuizIndex].hint;
+                hintBox.style.display = 'block';
+            }
+        }
+
+        function submitQuizAnswer() {
+            const currentAns = userAnswers[currentQuizIndex];
+            if (!currentAns || currentAns.selected === undefined) {
+                alert("Please select an answer choice before submitting.");
+                return;
+            }
+
+            currentAns.submitted = true;
+            showFeedbackForCurrentQuestion();
+        }
+
+        function showFeedbackForCurrentQuestion() {
+            const q = quizData[currentQuizIndex];
+            const selectedIdx = userAnswers[currentQuizIndex].selected;
+            const isCorrect = selectedIdx === q.correct;
+            const feedbackBox = document.getElementById('feedback-box');
+
+            feedbackBox.className = `feedback-box ${isCorrect ? 'correct' : 'incorrect'}`;
+
+            let feedbackHTML = `
+                <strong>${isCorrect ? '<i class="fa-solid fa-circle-check"></i> Correct!' : '<i class="fa-solid fa-circle-xmark"></i> Incorrect'}</strong>
+                <p style="margin-top: 6px;">${q.rationales[selectedIdx]}</p>
+                <div class="feedback-item">
+                    <strong>Detailed Option Explanations:</strong>
+                    <ul style="padding-left: 20px; margin-top: 6px;">
+            `;
+
+            q.options.forEach((opt, idx) => {
+                feedbackHTML += `<li style="margin-bottom: 4px;"><strong>Option ${idx + 1}:</strong> ${q.rationales[idx]}</li>`;
+            });
+
+            feedbackHTML += `</ul></div>`;
+
+            feedbackBox.innerHTML = feedbackHTML;
+            feedbackBox.style.display = 'block';
+        }
+
+        function changeQuizQuestion(direction) {
+            currentQuizIndex += direction;
+            if (currentQuizIndex < 0) currentQuizIndex = 0;
+            if (currentQuizIndex >= quizData.length) currentQuizIndex = quizData.length - 1;
+            renderQuiz();
+        }
+
+        // Initialize Quiz
+        renderQuiz();
+
+        /* --- Smooth Scroll Breadcrumb Highlight --- */
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 200;
+
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                const navLink = document.querySelector(`.breadcrumb-nav a[href="#${id}"]`);
+
+                if (scrollPos >= top && scrollPos < top + height) {
+                    document.querySelectorAll('.breadcrumb-nav a').forEach(a => a.classList.remove('active'));
+                    if (navLink) navLink.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
